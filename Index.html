@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCalc - Online Calculator Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#18243a}
+header{background:linear-gradient(120deg,#123b80,#2879db);color:white;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+nav{background:#102b55;display:flex;justify-content:center;flex-wrap:wrap}
+nav button{background:none;color:white;border:0;padding:14px 12px;cursor:pointer}
+.container{max-width:1000px;margin:auto;padding:18px}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:white;padding:20px 12px;border-radius:13px;text-align:center;box-shadow:0 3px 12px #00000010;cursor:pointer;border:1px solid #e7edf6}
+.card:hover{transform:translateY(-3px)}
+.card h3{font-size:15px;color:#1757a6}
+.icon{font-size:30px}
+.panel{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 12px #00000010}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd5e2;border-radius:8px;font-size:15px}
+button.primary{background:#1765c1;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;margin:5px 0}
+button.secondary{background:#e6eef9;color:#174c91;border:0;padding:11px 15px;border-radius:8px;cursor:pointer}
+.result{background:#e9f5ff;padding:13px;border-radius:8px;margin-top:12px;font-weight:bold}
+.ad{background:#fff;border:1px dashed #8da9c9;border-radius:10px;text-align:center;padding:18px;margin:15px 0;color:#526b89}
+footer{text-align:center;padding:25px;background:#102b55;color:white;margin-top:30px}
+small{color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SmartCalc</h1>
+<p>Simple, Fast & Free Online Calculator Tools</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('about')">About Us</button>
+<button onclick="showPage('contact')">Contact</button>
+<button onclick="showPage('privacy')">Privacy</button>
+<button onclick="showPage('info')">Information</button>
+<button onclick="showPage('settings')">Settings</button>
+</nav>
+
+<div class="container">
+
+<div id="home" class="page active">
+<h2>Online Calculator Tools</h2>
+<p>Select a calculator to get started.</p>
+<div class="grid">
+<div class="card" onclick="openTool('age')"><div class="icon">🎂</div><h3>Age Calculator</h3></div>
+<div class="card" onclick="openTool('gpa')"><div class="icon">🎓</div><h3>SSC / HSC GPA</h3></div>
+<div class="card" onclick="openTool('salary')"><div class="icon">💰</div><h3>Salary Calculator</h3></div>
+<div class="card" onclick="openTool('emi')"><div class="icon">🏦</div><h3>EMI Calculator</h3></div>
+<div class="card" onclick="openTool('loan')"><div class="icon">📊</div><h3>Loan Calculator</h3></div>
+<div class="card" onclick="openTool('bmi')"><div class="icon">⚖️</div><h3>BMI Calculator</h3></div>
+<div class="card" onclick="openTool('percentage')"><div class="icon">％</div><h3>Percentage Calculator</h3></div>
+<div class="card" onclick="openTool('scientific')"><div class="icon">🧮</div><h3>Scientific Calculator</h3></div>
+<div class="card" onclick="openTool('currency')"><div class="icon">💱</div><h3>Currency Converter</h3></div>
+<div class="card" onclick="openTool('cashback')"><div class="icon">🎁</div><h3>Cashback Calculator</h3></div>
+</div>
+</div>
+
+<div id="tool" class="page">
+<button class="secondary" onclick="showPage('home')">← Back to Home</button>
+<h2 id="toolTitle">Calculator</h2>
+<div class="ad">Advertisement Space</div>
+<div class="panel" id="toolContent"></div>
+</div>
+
+<div id="about" class="page">
+<h2>About Us</h2>
+<div class="panel">
+<p>Welcome to SmartCalc, your simple online calculator platform.</p>
+<p>We provide useful calculators for education, finance, mathematics and everyday calculations.</p>
+<p>Our goal is to make calculations simple, fast and accessible.</p>
+</div>
+</div>
+
+<div id="contact" class="page">
+<h2>Contact Us</h2>
+<div class="panel">
+<p>Have a question or suggestion? Contact our team.</p>
+<label>Your Name</label><input placeholder="Enter your name">
+<label>Email Address</label><input type="email" placeholder="Enter your email">
+<label>Message</label><textarea rows="4" placeholder="Write your message"></textarea>
+<button class="primary" onclick="alert('Please connect a contact form service to send messages.')">Send Message</button>
+</div>
+</div>
+
+<div id="privacy" class="page">
+<h2>Privacy Policy</h2>
+<div class="panel">
+<p>SmartCalc respects user privacy.</p>
+<p>Our calculators process basic calculations in your browser. We do not ask for passwords or payment information.</p>
+<p>Third-party advertising services may use cookies or similar technologies according to their own privacy policies.</p>
+<p>Users can manage browser cookies through their browser settings.</p>
+</div>
+</div>
+
+<div id="info" class="page">
+<h2>Information</h2>
+<div class="panel">
+<p>SmartCalc offers free online calculation tools.</p>
+<p>Results are provided for general informational purposes. Please verify important financial or academic calculations independently.</p>
+<p>Currency conversion uses a sample rate in this demo and is not a live exchange rate.</p>
+</div>
+</div>
+
+<div id="settings" class="page">
+<h2>Settings</h2>
+<div class="panel">
+<label>Choose Theme</label>
+<select onchange="document.body.style.background=this.value">
+<option value="#f3f6fb">Light</option>
+<option value="#e4eaf2">Soft Gray</option>
+<option value="#fff8e7">Warm</option>
+</select>
+<p>SmartCalc Version 1.0</p>
+</div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 SmartCalc. All Rights Reserved.</p>
+<p>Simple Tools for Everyday Calculations.</p>
+</footer>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+const tools={
+age:`<label>Date of Birth</label><input type="date" id="dob"><button class="primary" onclick="calcAge()">Calculate Age</button><div id="out" class="result"></div>`,
+gpa:`<label>Enter GPA (0 to 5)</label><input type="number" id="g" min="0" max="5" step=".01"><button class="primary" onclick="result('GPA: '+document.getElementById('g').value)">Calculate GPA</button><div id="out" class="result"></div>`,
+salary:`<label>Monthly Salary</label><input type="number" id="s"><label>Bonus</label><input type="number" id="b" value="0"><button class="primary" onclick="result('Total: '+(Number(s.value)+Number(b.value)).toFixed(2))">Calculate</button><div id="out" class="result"></div>`,
+emi:`<label>Loan Amount</label><input type="number" id="p"><label>Annual Interest Rate (%)</label><input type="number" id="r"><label>Duration (Months)</label><input type="number" id="n"><button class="primary" onclick="calcEMI()">Calculate EMI</button><div id="out" class="result"></div>`,
+loan:`<label>Loan Amount</label><input type="number" id="lp"><label>Interest Rate (%)</label><input type="number" id="lr"><label>Years</label><input type="number" id="ly"><button class="primary" onclick="calcLoan()">Calculate</button><div id="out" class="result"></div>`,
+bmi:`<label>Weight (kg)</label><input type="number" id="w"><label>Height (cm)</label><input type="number" id="h"><button class="primary" onclick="calcBMI()">Calculate BMI</button><div id="out" class="result"></div><small>BMI is a limited screening measure. For anyone under 18, use age-specific assessment with a qualified health professional.</small>`,
+percentage:`<label>Value</label><input type="number" id="v"><label>Percentage (%)</label><input type="number" id="pc"><button class="primary" onclick="result('Result: '+(v.value*pc.value/100))">Calculate</button><div id="out" class="result"></div>`,
+scientific:`<label>Enter Calculation</label><input id="expression" placeholder="Example: 12*(5+3)"><button class="primary" onclick="calcScientific()">Calculate</button><div id="out" class="result"></div><small>Supports basic arithmetic, square root and powers.</small>`,
+currency:`<label>Amount (USD)</label><input type="number" id="usd"><button class="primary" onclick="result('Approximate BDT: '+(usd.value*122).toFixed(2))">Convert to BDT</button><div id="out" class="result"></div><small>Demo rate: 1 USD = 122 BDT. Not a live rate.</small>`,
+cashback:`<label>Purchase Amount</label><input type="number" id="amount"><label>Cashback Rate (%)</label><input type="number" id="rate"><button class="primary" onclick="result('Cashback: '+(amount.value*rate.value/100).toFixed(2))">Calculate Cashback</button><div id="out" class="result"></div>`
+};
+
+function openTool(id){
+showPage('tool');
+document.getElementById('toolTitle').textContent=document.querySelector('[onclick="openTool(\\''+id+'\\')"] h3').textContent;
+document.getElementById('toolContent').innerHTML=tools[id];
+}
+function result(t){document.getElementById('out').textContent=t}
+function calcAge(){
+let d=new Date(dob.value),now=new Date();
+if(!dob.value||d>now){result('Please enter a valid date.');return}
+let years=now.getFullYear()-d.getFullYear();
+let months=now.getMonth()-d.getMonth();
+let days=now.getDate()-d.getDate();
+if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+if(months<0){years--;months+=12}
+result(years+' years, '+months+' months, '+days+' days');
+}
+function calcEMI(){
+let P=Number(p.value),R=Number(r.value)/1200,N=Number(n.value);
+if(P<=0||N<=0||R<0){result('Enter valid values.');return}
+let emi=R===0?P/N:P*R*Math.pow(1+R,N)/(Math.pow(1+R,N)-1);
+result('Monthly EMI: '+emi.toFixed(2));
+}
+function calcLoan(){
+let P=Number(lp.value),R=Number(lr.value)/100,Y=Number(ly.value);
+if(P<=0||Y<=0||R<0){result('Enter valid values.');return}
+let total=P*(1+R*Y);
+result('Estimated total (simple interest): '+total.toFixed(2)+' | Interest: '+(total-P).toFixed(2));
+}
+function calcBMI(){
+let weight=Number(w.value),height=Number(h.value)/100;
+if(weight<=0||height<=0){result('Enter valid values.');return}
+result('BMI: '+(weight/(height*height)).toFixed(1));
+}
+function calcScientific(){
+let e=expression.value;
+if(!/^[0-9+\-*/().\s%]+$/.test(e)){result('Invalid expression.');return}
+try{let answer=Function('"use strict";return ('+e+')')();result('Result: '+answer)}
+catch(err){result('Invalid calculation.')}
+}
+</script>
+</body>
+  </html>
+  
